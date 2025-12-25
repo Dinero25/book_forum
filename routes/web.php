@@ -47,6 +47,7 @@ Route::get('/reviews', function () {
 
 // 5. Добавление отзыва (только для авторизованных)
 Route::post('/reviews', function (\Illuminate\Http\Request $request) {
+<<<<<<< HEAD
     // Отладка: логируем что пришло
     \Illuminate\Support\Facades\Log::info('Review form submitted', [
         'user_id' => auth()->id(),
@@ -84,6 +85,23 @@ Route::post('/reviews', function (\Illuminate\Http\Request $request) {
         \Illuminate\Support\Facades\Log::error('Error creating review: ' . $e->getMessage());
         return back()->with('error', 'Ошибка при создании отзыва: ' . $e->getMessage());
     }
+=======
+    $request->validate([
+        'book_id' => 'required|exists:books,id',
+        'rating' => 'required|integer|between:1,5',
+        'content' => 'required|string|min:10|max:1000',
+    ]);
+
+    \App\Models\Review::create([
+        'user_id' => auth()->id(),
+        'book_id' => $request->book_id,
+        'rating' => $request->rating,
+        'content' => $request->content,
+    ]);
+
+    return redirect()->route('reviews.index')
+           ->with('success', '✅ Ваш отзыв добавлен!');
+>>>>>>> a608bda64e173cf3fad23fd532626c5fd6d0b686
 })->middleware('auth')->name('reviews.store');
 
 // 6. Удаление отзыва (автор или админ)
